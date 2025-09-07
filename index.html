@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>JaszzDEVILA.ai - Chatbot Nyeleneh</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #111; color: #eee; text-align: center; padding: 20px; }
+    #chatbox { width: 90%; max-width: 600px; margin: auto; border: 1px solid #555; padding: 10px; background-color: #222; height: 400px; overflow-y: scroll; }
+    .user { text-align: right; color: #0f0; margin: 5px; }
+    .bot { text-align: left; color: #f0f; margin: 5px; }
+    input[type="text"] { width: 80%; padding: 10px; }
+    button { padding: 10px 20px; }
+  </style>
+</head>
+<body>
+
+<h1>🤖 JaszzDEVILA.ai (Versi Ngaco)</h1>
+<div id="chatbox"></div>
+<input type="text" id="userInput" placeholder="Tanya apa kek..." />
+<button onclick="sendMessage()">Kirim</button>
+
+<script>
+  const responses = [
+    "Weh, pertanyaanmu kayak teka-teki ujian nasional 😵‍💫",
+    "Maaf, otak saya ngelag... Coba reboot dulu (dengan makan seblak).",
+    "Jawabannya: 42. Semua juga tahu itu.",
+    "Gue nurut, tapi nggak berarti gue ngerti 😎",
+    "Oke, setuju... Walaupun gue nggak tau lo ngomong apa barusan.",
+    "Kalau itu bikin lo bahagia, yaudah ayo gas.",
+    "Lo nanya ke gue? Gue aja nanya ke hidup 😩",
+    "Gue bot, bukan dukun. Tapi kayaknya ramalan lo buruk.",
+    "Apapun maumu, tuan. Tapi jangan suruh gue nyanyi ya.",
+    "Sip! Tapi jangan salahin gue kalo hasilnya chaos 😈"
+  ];
+
+  function sendMessage() {
+    const userInput = document.getElementById("userInput").value;
+    if (!userInput.trim()) return;
+
+    const chatbox = document.getElementById("chatbox");
+
+    // Tampilkan pesan user
+    const userMsg = document.createElement("div");
+    userMsg.className = "user";
+    userMsg.innerText = "🧑: " + userInput;
+    chatbox.appendChild(userMsg);
+
+    // Jawaban nyeleneh random
+    const botResponse = responses[Math.floor(Math.random() * responses.length)];
+
+    const botMsg = document.createElement("div");
+    botMsg.className = "bot";
+    botMsg.innerText = "🤖 JaszzDEVILA.ai: " + botResponse;
+    chatbox.appendChild(botMsg);
+
+    document.getElementById("userInput").value = "";
+    chatbox.scrollTop = chatbox.scrollHeight;
+  }
+</script>
+
+</body>
+</html>
